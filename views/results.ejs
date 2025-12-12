@@ -1,0 +1,152 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Scan Results</h1>
+        <div class="d-flex gap-2">
+          <a href="/" class="btn btn-outline-secondary">New Scan</a>
+          <button id="copyOptions" class="btn btn-outline-secondary" title="Copy options"><i class="bi bi-clipboard"></i></button>
+          <a class="btn btn-outline-primary" href="#" id="downloadBtn" title="Download JSON"><i class="bi bi-download"></i> Export</a>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <div class="card bg-white shadow-sm p-3">
+            <div class="small text-muted">Target</div>
+            <div class="fw-semibold"><%= result.target %></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-white shadow-sm p-3">
+            <div class="small text-muted">Hosts scanned</div>
+            <div class="fw-semibold"><%= result.hostsScanned %></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-white shadow-sm p-3">
+            <div class="small text-muted">Ports</div>
+            <div class="fw-semibold"><%= result.parsedPortsCount %></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-white shadow-sm p-3">
+            <div class="small text-muted">Total time</div>
+            <div class="fw-semibold"><%= Math.round(result.totalElapsed) %> ms</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3 d-flex justify-content-between align-items-center">
+        <div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="filterOpenOnly">
+            <label class="form-check-label" for="filterOpenOnly">Show open ports only</label>
+          </div>
+        </div>
+        <div class="text-muted small">Scanned <%= result.hostsScanned %> hosts · <%= result.parsedPortsCount %> ports each</div>
+      </div>
+
+      <% if (result.results && result.results.length) { %>
+        <div class="accordion" id="hostsAccordion">
+          <% result.results.forEach(function(host, idx) { %>
+            <div class="accordion-item mb-2">
+              <h2 class="accordion-header" id="heading-<%= idx %>">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-<%= idx %>" aria-expanded="false" aria-controls="collapse-<%= idx %>">
+                  <div class="d-flex w-100 justify-content-between align-items-center">
+                    <div>
+                      <span class="fw-semibold"><%= host.ip %></span>
+                      <small class="text-muted ms-2">(elapsed: <%= host.elapsed %> ms)</small>
+                    </div>
+                    <div class="text-end small text-muted">
+                      ports: <%= host.ports.length %>
+                    </div>
+                  </div>
+                </button>
+              </h2>
+              <div id="collapse-<%= idx %>" class="accordion-collapse collapse" aria-labelledby="heading-<%= idx %>" data-bs-parent="#hostsAccordion">
+                <div class="accordion-body">
+                  <div class="table-responsive">
+                    <table class="table table-sm table-hover align-middle results-table">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Port</th>
+                          <th>Status</th>
+                          <th>Banner</th>
+                          <th class="text-end">Time (ms)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% host.ports.forEach(function(p) { %>
+                          <tr data-status="<%= p.status %>">
+                            <td><code><%= p.port %></code></td>
+                            <td>
+                              <% if (p.status === 'open') { %>
+                                <span class="badge bg-success">open</span>
+                              <% } else if (p.status === 'closed') { %>
+                                <span class="badge bg-danger">closed</span>
+                              <% } else { %>
+                                <span class="badge bg-secondary">filtered</span>
+                              <% } %>
+                            </td>
+                            <td style="max-width:50%">
+                              <% if (p.bannerHeaders) { %>
+                                <pre class="mb-1 small"><%= p.bannerHeaders %></pre>
+                              <% } %>
+                              <% if (p.bannerBody) { %>
+                                <% const max = 400; %>
+                                <% const short = (p.bannerBody && p.bannerBody.length > max) ? (p.bannerBody.slice(0, max) + '...') : p.bannerBody; %>
+                                <div class="small text-muted banner-snippet"><%= short %></div>
+                              <% } else if (p.banner) { %>
+                                <% const max = 400; %>
+                                <% const short = (p.banner && p.banner.length > max) ? (p.banner.slice(0, max) + '...') : p.banner; %>
+                                <div class="small text-muted banner-snippet"><%= short %></div>
+                              <% } %>
+                              <% if (p.bannerRaw) { %>
+                                <pre class="raw-banner d-none"><%= p.bannerRaw %></pre>
+                                <button class="btn btn-link btn-sm view-raw-btn">View full</button>
+                              <% } %>
+                            </td>
+                            <td class="text-end"><%= p.elapsed %></td>
+                          </tr>
+                        <% }); %>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      <% } else { %>
+        <div class="alert alert-info">No hosts scanned or no results available.</div>
+      <% } %>
+
+      <!-- hidden JSON for download/copy fallback -->
+      <pre id="resultJson" class="d-none"><%= JSON.stringify(result, null, 2) %></pre>
+      <pre id="optionsJson" class="d-none"><%= JSON.stringify(options, null, 2) %></pre>
+      <!-- Raw banner modal -->
+      <div class="modal fade" id="rawBannerModal" tabindex="-1" aria-labelledby="rawBannerModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="rawBannerModalLabel">Raw Banner</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <pre id="rawBannerModalContent" class="small"></pre>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,94 @@
+# Ignore node_modules
+/node_modules
+
+# Ignore log files
+*.log
+
+# Ignore databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Ignore OS files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Ignore user files
+.npmrc
+.env
+.env.example
+.env.local
+.env.production
+.env.test
+
+# Ignore build files
+build
+dist
+public/build
+
+# Ignore cache files
+.cache
+tmp
+temp
+
+# Ignore editor files
+*.sublime-project
+*.sublime-workspace
+*.suo
+*.ntvs* 
+*.user
+*.vsx
+*.csv
+*.db
+*.db-journal
+*.tmp
+*.userprefs
+*.vspscc
+*.vssscc
+*.sln
+*.suo
+*.sdf
+*.user
+*.cache
+*.log
+*.psess
+*.pdb
+*.userprefs
+*.db-shm
+*.db-wal
+*.kate-skel
+*.kate-skel-converter
+*.omz
+*.pyc
+*.pyo
+*.rbc
+*.rbx
+*.swp
+*.swo
+*.un~
+*.vspx
+*.vsp
+*.vsscc
+*.vspscc
+*.vssscc
+*.vcxproj*
+*.vcxproj.filters*
+*.vcxproj.user*
+*.dbml
+*.dotCover
+*.opendb
+*.OpenVPN
+*.sdf
+*.sqlite-db
+*.sqlite3-journal
+*.suo
+*.sln
+*.user
+*.userprefs
+*.vssscc
+*.vspscc
+*.vsscc

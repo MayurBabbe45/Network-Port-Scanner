@@ -1,0 +1,69 @@
+<%- include('partials/header') %>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <h2 class="mb-3">Start a Scan</h2>
+
+    <% if (error) { %>
+      <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="POST" action="/scan">
+      <div class="mb-3">
+        <label class="form-label">Target (IP, hostname or CIDR)</label>
+        <input name="target" required class="form-control" placeholder="e.g., 192.168.1.10 or 192.168.1.0/28 or example.com" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Ports (comma separated & ranges)</label>
+        <input name="ports" required class="form-control" placeholder="e.g., 22,80,443 or 1-1024 or 22,80-90" />
+        <small class="form-text text-muted">You can mix ranges and lists. e.g., <code>22,80,8000-8100</code></small>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Concurrency</label>
+          <input name="concurrency" value="200" type="number" min="1" max="2000" class="form-control" />
+          <small class="form-text text-muted">How many simultaneous connections per host (default 200)</small>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Timeout (ms)</label>
+          <input name="timeout" value="3000" type="number" min="200" class="form-control" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Random Delay</label>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="randomDelay" id="randomDelay" checked>
+            <label class="form-check-label" for="randomDelay">Enable</label>
+          </div>
+          <small class="form-text text-muted">Adds small random delays to reduce burstiness</small>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-2">
+        <div class="col-md-2">
+          <label class="form-label">Delay min (ms)</label>
+          <input name="delayMin" value="5" type="number" min="0" class="form-control" />
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Delay max (ms)</label>
+          <input name="delayMax" value="100" type="number" min="0" class="form-control" />
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <button class="btn btn-primary">Start Scan</button>
+      </div>
+    </form>
+
+    <div class="mt-4">
+      <h5>Notes</h5>
+      <ul>
+        <li>By default, CIDR expansion excludes network and broadcast addresses, and very large CIDR blocks are not allowed for safety.</li>
+        <li>Scan responsibly and only scan networks you own or have permission to scan.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

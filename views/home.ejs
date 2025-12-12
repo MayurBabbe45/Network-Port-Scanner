@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+
+<main class="container">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <div class="p-4 rounded bg-gradient-primary text-white mb-4" style="background: linear-gradient(90deg,#3b82f6 0%, #06b6d4 100%);">
+        <div class="d-flex align-items-center gap-3">
+          <i class="bi bi-rocket-fill fs-1"></i>
+          <div>
+            <h1 class="h2 mb-1">Start a Scan</h1>
+            <p class="mb-0 opacity-75">Scan single hosts or entire subnets. Fast, configurable, and friendly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <% if (error) { %>
+            <div class="alert alert-danger"><%= error %></div>
+          <% } %>
+
+          <form action="/scan" method="post" id="scanForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-8">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="target" name="target" placeholder="e.g. 192.168.1.1 or 192.168.1.0/24" required>
+                  <label for="target">Target (IP or CIDR)</label>
+                </div>
+                <div class="form-text">Accepts single IPs or CIDR ranges (e.g. <code>192.168.1.0/24</code>).</div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="ports" name="ports" placeholder="e.g. 22,80,443 or 1-1024" required>
+                  <label for="ports">Ports (comma or range)</label>
+                </div>
+                <div class="form-text">Example: <code>22,80,443</code> or <code>1-1024</code>.</div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="number" class="form-control" id="concurrency" name="concurrency" placeholder="Concurrency" value="200" min="1" max="2000">
+                  <label for="concurrency">Concurrency</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="number" class="form-control" id="timeout" name="timeout" placeholder="Timeout (ms)" value="3000" min="100">
+                  <label for="timeout">Timeout (ms)</label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="randomDelay" name="randomDelay" checked>
+                  <label class="form-check-label" for="randomDelay">Random delay between probes</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="number" class="form-control" id="delayMin" name="delayMin" placeholder="Delay min (ms)" value="5">
+                  <label for="delayMin">Delay min (ms)</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="number" class="form-control" id="delayMax" name="delayMax" placeholder="Delay max (ms)" value="100">
+                  <label for="delayMax">Delay max (ms)</label>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary" id="startBtn">
+                  <i class="bi bi-play-fill me-2"></i>Start Scan
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="exampleBtn">Load Example</button>
+                <small class="text-muted align-self-center">Default concurrency: 200</small>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

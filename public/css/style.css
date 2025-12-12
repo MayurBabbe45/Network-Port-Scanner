@@ -1,0 +1,42 @@
+/* custom styles */
+body {
+  background: #f7f9fc;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+main.container {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+pre {
+  margin: 0;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.error, .alert-danger {
+  word-break: break-word;
+}
+
+.bg-gradient-primary {
+  color: #fff;
+}
+
+.card {
+  border: 0;
+}
+
+.form-text code {
+  background: rgba(0,0,0,0.03);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+/* Limit banner snippet height in table and make raw modal content readable */
+.banner-snippet {
+  max-height: 8.5rem; /* ~8 lines */
+  overflow: hidden;
+}
+.raw-banner {
+  white-space: pre-wrap;
+}
